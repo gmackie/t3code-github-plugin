@@ -46,3 +46,18 @@ GITHUB_TOKEN=... bun run inspect   # the official MCP Inspector (Apps tab)
 Install this directory with T3’s plugin installer after running `bun install --frozen-lockfile`. Then set `GITHUB_TOKEN` on the connected server. Web, desktop and mobile can open the panels; mobile uses the server's installation.
 
 See `docs/manifest-v2.md` for the v1 → v2 mapping, the removed v1 features, and the open questions.
+
+
+## Connect GitHub’s hosted server
+
+Use a T3 Code build with GitHub MCP device sign-in. In GitHub’s developer settings, register your own OAuth app, enable device flow, and copy the public client ID. Generate the manifest in a new directory, then install that directory through T3 Settings → Tools on each environment.
+
+```sh
+bun run hosted-manifest <public-client-id> ./github-hosted
+```
+
+The manifest selects GitHub’s read-only MCP endpoint. It requests no extra OAuth scopes by default. To read private repositories, append `--private-repos` when generating it. GitHub’s `repo` OAuth scope grants broad repository access even though this MCP endpoint only exposes read operations. Sign in on each environment and enter the code shown by T3 on GitHub’s verification page.
+
+The two installations have separate plugin IDs. GitHub’s hosted MCP provides tools such as `pull_request_read`. The local installation provides `github_pr_checks`, `github_pr_review`, the app-only head-bound `github_pr_approve`, and `github_pr_waits`. Its Checks and Waits panels follow the local checkout. Keep that installation for those tools and panels.
+
+[GitHub remote MCP server](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md) · [GitHub device flow](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#device-flow)

@@ -6,6 +6,7 @@
   "scripts": {
     "test": "bun test",
     "typecheck": "bunx tsc --noEmit",
+    "hosted-manifest": "bun scripts/hosted-manifest.ts",
     "mcp": "bun src/mcp.ts",
     "inspect": "bunx @modelcontextprotocol/inspector@2.13.0 -- bun src/mcp.ts"
   },
